@@ -57,7 +57,7 @@ function TestimonialCard({ t, index, entrance = true }: { t: Testimonial; index:
 
   return (
     <motion.figure
-      className={`tint-${t.tint} flex h-full flex-col rounded-[22px] p-7 shadow-[var(--shadow-sheet)] ring-1 ring-ink/[0.06] md:p-8`}
+      className={`tint-${t.tint} flex h-full flex-col rounded-[22px] px-6 pb-5 pt-5 shadow-[var(--shadow-sheet)] ring-1 ring-ink/[0.06] md:px-7 md:pb-6 md:pt-6`}
       {...(entrance
         ? {
             initial: { opacity: 0, y: 28 },
@@ -67,20 +67,20 @@ function TestimonialCard({ t, index, entrance = true }: { t: Testimonial; index:
           }
         : {})}
     >
-      <span aria-hidden className="display block h-10 text-[4.5rem] leading-none text-iris/35">
+      <span aria-hidden className="display block h-7 text-[3.75rem] leading-none text-iris/35">
         “
       </span>
       <blockquote
         className={
           quotePending
-            ? 'mb-7 mt-2 rounded-lg border border-dashed border-ink/20 px-3 py-6 text-center font-mono text-sm text-ink/45'
-            : 'display mb-7 mt-2 text-[clamp(1.35rem,1.9vw,1.7rem)] !leading-[1.3] text-ink'
+            ? 'mb-5 mt-1 rounded-lg border border-dashed border-ink/20 px-3 py-6 text-center font-mono text-sm text-ink/45'
+            : 'display mb-5 mt-1 text-[clamp(1.25rem,1.6vw,1.5rem)] !leading-[1.28] text-ink'
         }
       >
         {t.quote}
       </blockquote>
 
-      <figcaption className="mt-auto flex items-center justify-between gap-4 border-t border-ink/10 pt-5">
+      <figcaption className="mt-auto flex items-center justify-between gap-4 border-t border-ink/10 pt-4">
         <div className="flex min-w-0 items-center gap-3">
           <Avatar name={t.name} photo={t.photo} />
           <div className="min-w-0">
@@ -118,7 +118,7 @@ function TestimonialCard({ t, index, entrance = true }: { t: Testimonial; index:
      or wheel, and whenever the strip is off screen.
    ───────────────────────────────────────────────────────────────── */
 
-const COPIES = 3 // enough that even very wide screens never see the end of a set
+const COPIES = 5 // with only three cards per set, enough that even very wide screens never see the end
 const SPEED = 32 // px per second — calm enough to read
 const RESUME_AFTER = 1800 // ms after the visitor stops touching/scrolling
 

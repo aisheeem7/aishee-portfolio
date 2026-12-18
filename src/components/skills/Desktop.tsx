@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useDragControls, useInView, useReducedMotion, type Variants } from 'motion/react'
 import { BatteryFull, FileText, Folder, Search, Wifi } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { desktopWallpaper, skillApps, type SkillApp } from '../../data/skills'
 import { TechIcon, brandColor, hasIcon } from '../ui/TechIcon'
 
@@ -75,19 +75,47 @@ function MenuBar({ activeTitle }: { activeTitle: string | null }) {
   )
 }
 
-/* ── App logo (shared by shortcuts and title bars) ──────────── */
+/* ── Skill folder (shared by shortcuts and title bars) ──────── */
 
-/** Official app logos (devicon, MIT) — original shapes and colours, square viewBox. */
-function AppLogo({ app, className }: { app: SkillApp; className: string }) {
+/**
+ * A plain yellow macOS-style folder, identical for every skill: back panel with
+ * tab and a front flap, nothing printed on it. On hover / when selected the flap
+ * dips and a blank sheet lifts behind it, like a folder opening.
+ */
+function SkillFolder({ className }: { className: string }) {
+  const id = `folder${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
-    <img
-      src={`/icons/apps/${app.appIcon}.svg`}
-      alt=""
-      width={128}
-      height={128}
-      draggable={false}
-      className={`object-contain ${className}`}
-    />
+    <svg viewBox="0 0 64 52" aria-hidden className={`desktop-folder ${className}`}>
+      <defs>
+        <linearGradient id={`${id}-back`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f7cf5e" />
+          <stop offset="1" stopColor="#efbd45" />
+        </linearGradient>
+        <linearGradient id={`${id}-front`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe38a" />
+          <stop offset="1" stopColor="#fbd261" />
+        </linearGradient>
+      </defs>
+      {/* Back panel with tab */}
+      <path
+        d="M4 9a4 4 0 0 1 4-4h15.5a3 3 0 0 1 2.2.95L29.5 10H56a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"
+        fill={`url(#${id}-back)`}
+        stroke="#d6a636"
+        strokeWidth="0.8"
+      />
+      {/* Blank sheet, tucked out of sight until the folder opens */}
+      <rect className="desktop-folder-paper" x="10" y="16" width="44" height="22" rx="1.6" fill="#fffdf8" />
+      {/* Front flap */}
+      <g className="desktop-folder-front">
+        <path
+          d="M2.6 21.5A3.5 3.5 0 0 1 6.1 18h51.8a3.5 3.5 0 0 1 3.5 3.8l-1.9 22.5A4 4 0 0 1 55.5 48H8.5a4 4 0 0 1-4-3.7Z"
+          fill={`url(#${id}-front)`}
+          stroke="#d6a636"
+          strokeWidth="0.8"
+        />
+        <path d="M6.5 20.4h51" stroke="#fff" strokeOpacity="0.7" strokeWidth="1" strokeLinecap="round" />
+      </g>
+    </svg>
   )
 }
 
@@ -159,7 +187,7 @@ function AppWindow({ app, motionFrom, autoFocus, constraints, onClose, onMinimis
           </button>
         </div>
         <div className="pointer-events-none absolute inset-x-0 flex items-center justify-center gap-[0.5em] px-[5.5em]">
-          <AppLogo app={app} className="size-[1.25em] shrink-0" />
+          <SkillFolder className="h-[1.2em] w-[1.48em] shrink-0" />
           <span className="truncate font-semibold">{app.title}</span>
         </div>
       </div>
@@ -376,7 +404,9 @@ export function Desktop() {
               data-active={isOpen || demoSelected === app.id || undefined}
             >
               <span className="relative">
-                <AppLogo app={app} className="desktop-shortcut-logo size-[clamp(18px,2.65cqw,30px)]" />
+                <SkillFolder
+                  className="desktop-shortcut-logo block h-[clamp(23px,3.4cqw,40px)] w-[clamp(28px,4.2cqw,49px)]"
+                />
                 {(isOpen || isMin) && (
                   <span aria-hidden className="absolute -bottom-[0.38em] left-1/2 size-[0.28em] -translate-x-1/2 rounded-full bg-ink/70" />
                 )}

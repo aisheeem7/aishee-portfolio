@@ -410,6 +410,30 @@ html.lens-cursor * {
 .desktop-shortcut:active .desktop-shortcut-logo {
   transform: scale(0.94);
 }
+/* Skill folders: the paper lifts and the front flap dips as if opening. */
+.desktop-folder {
+  overflow: visible;
+}
+.desktop-folder-paper,
+.desktop-folder-front {
+  transform-box: view-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.desktop-shortcut:hover .desktop-folder-paper,
+.desktop-shortcut[data-active] .desktop-folder-paper {
+  transform: translateY(-3px);
+}
+.desktop-shortcut:hover .desktop-folder-front,
+.desktop-shortcut[data-active] .desktop-folder-front {
+  transform: perspective(60px) rotateX(16deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-folder-paper,
+  .desktop-folder-front {
+    transition: none;
+  }
+}
 .desktop-shortcut-label {
   max-width: 100%;
   padding: 0.06em 0.35em;

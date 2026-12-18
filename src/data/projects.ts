@@ -2,8 +2,8 @@ import type { Collaboration, Project } from './types'
 
 /**
  * Verified against https://github.com/aisheeem7 (READMEs, package.json, languages, merged PRs).
- * Descriptions for FocusGuard AI, ASL Alphabet Detection and My Meal Prep are Aishee's wording;
- * Nova's comes from its README. Images are real screenshots of the live/built apps or repo assets,
+ * Descriptions for FocusGuard AI and ASL Alphabet Detection are Aishee's wording.
+ * Images are real screenshots of the live/built apps or repo assets,
  * except ASL (no assets in the repo), which uses a diagram of the MediaPipe hand landmarks it uses.
  */
 export const projects: Project[] = [
@@ -33,33 +33,6 @@ export const projects: Project[] = [
     imageSource: 'Diagram (the repository has no images)',
     repo: 'https://github.com/aisheeem7/ASL-alphabet-detection',
     tint: 'lilac',
-  },
-  {
-    slug: 'my-meal-prep',
-    title: 'My Meal Prep',
-    description:
-      'A full-stack meal planning platform featuring meal discovery, user ratings and comments, and calendar-based meal scheduling.',
-    tags: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
-    image: '/projects/my-meal-prep.webp',
-    imageAlt: 'My Meal Prep home page: "Cook beautifully, plan effortlessly."',
-    imageFit: 'cover',
-    imageSource: 'Screenshot of the live app',
-    repo: 'https://github.com/aisheeem7/my-meal-prep',
-    demo: 'https://my-meal-prep-kohl.vercel.app',
-    tint: 'butter',
-  },
-  {
-    slug: 'virtual-assistant-nova',
-    title: 'Virtual Chatbot Nova',
-    description:
-      'A conversational AI assistant with voice input, speech output, live web search, and persistent chat history.',
-    tags: ['React', 'Vite', 'Gemini API', 'Web Speech API'],
-    image: '/projects/virtual-assistant-nova.webp',
-    imageAlt: 'NOVA chatbot interface with chat history sidebar and message box',
-    imageFit: 'cover',
-    imageSource: 'Screenshot of the app built from the repository',
-    repo: 'https://github.com/aisheeem7/virtual-assistant-nova',
-    tint: 'mint',
   },
 ]
 

@@ -30,40 +30,27 @@ export const TESTIMONIAL_PLACEHOLDER = {
 
 export const testimonials: Testimonial[] = [
   {
-    id: 'nirmalya-mandal',
-    quote: TESTIMONIAL_PLACEHOLDER.quote,
-    name: 'Nirmalya Mandal',
-    linkedin: 'https://www.linkedin.com/in/nirmalya-mandal-9b2475313/',
-    photo: '/teammates/nirmalya-mandal.webp',
-    tint: 'lavender',
-  },
-  {
-    id: 'debopriya-das',
-    quote: TESTIMONIAL_PLACEHOLDER.quote,
-    name: 'Debopriya Das',
-    linkedin: 'https://www.linkedin.com/in/debopriya-das-828a52322/',
-    photo: '/teammates/debopriya-das.webp',
-    tint: 'butter',
-  },
-  {
     id: 'anmol-trivedi',
-    quote: TESTIMONIAL_PLACEHOLDER.quote,
+    quote:
+      'Working alongside her, I have come to appreciate her diligence, responsiveness, natural flair for creativity, strong technical proficiency, and remarkable ability to adapt to new challenges.',
     name: 'Anmol Trivedi',
     linkedin: 'https://www.linkedin.com/in/anmol-trivedi-973891348/',
     photo: '/teammates/anmol-trivedi.webp',
     tint: 'blush',
   },
   {
-    id: 'ashmita-dutta',
-    quote: TESTIMONIAL_PLACEHOLDER.quote,
-    name: 'Ashmita Dutta',
-    linkedin: 'https://www.linkedin.com/in/ashmita-dutta-782b45320/',
-    photo: '/teammates/ashmita-dutta.webp',
-    tint: 'mint',
+    id: 'debopriya-das',
+    quote:
+      'She is a supportive and reliable team member who works well with others. As a working professional, she is committed to her work and delivers quality work within the specified deadline.',
+    name: 'Debopriya Das',
+    linkedin: 'https://www.linkedin.com/in/debopriya-das-828a52322/',
+    photo: '/teammates/debopriya-das.webp',
+    tint: 'butter',
   },
   {
     id: 'adrija-tarafder',
-    quote: TESTIMONIAL_PLACEHOLDER.quote,
+    quote:
+      'She is a great leader and helped out when the project was at critical points and i felt uncertain. Always patient but very stern when it is needed.',
     name: 'Adrija Tarafder',
     linkedin: 'https://www.linkedin.com/in/adrija-tarafder-0a7792333/',
     photo: '/teammates/adrija-tarafder.webp',
