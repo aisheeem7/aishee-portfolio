@@ -150,8 +150,7 @@ html.lens-cursor * {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  backdrop-filter: url(#lens-magnify);
-  -webkit-backdrop-filter: url(#lens-magnify);
+  /* backdrop-filter: url(#lens-magnify) is set inline in LensCursor.tsx (the build minifier drops it here). */
   box-shadow:
     inset 0 8px 18px -10px rgb(255 255 255 / 0.9),
     inset 0 -11px 21px -11px rgb(41 38 49 / 0.35),

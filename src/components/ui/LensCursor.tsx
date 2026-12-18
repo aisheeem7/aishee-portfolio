@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { useFinePointer } from '../../hooks/useFinePointer'
 import { getInsideLaptop, pointInLaptopZone, setInsideLaptop, subscribeInsideLaptop } from '../../lib/cursorZone'
@@ -71,7 +71,12 @@ export function supportsLens() {
   return /Chrome\/\d+/.test(navigator.userAgent) && !/Firefox|FxiOS/.test(navigator.userAgent)
 }
 
-const INTERACTIVE = '[data-cursor], a, button, [role="button"], summary, label'
+const LENS_FILTER: CSSProperties = {
+  backdropFilter: 'url(#lens-magnify)',
+  WebkitBackdropFilter: 'url(#lens-magnify)',
+}
+
+const INTERACTIVE ='[data-cursor], a, button, [role="button"], summary, label'
 
 export function LensCursor() {
   const fine = useFinePointer()
@@ -175,7 +180,10 @@ export function LensCursor() {
         style={{ transform: 'translate3d(-200px,-200px,0)' }}
       >
         <div className="lens-body" style={{ width: D, height: D, left: -R, top: -R }}>
-          <div className="lens-glass" />
+          {/* Set inline, not in index.css: the production CSS minifier collapses
+              backdrop-filter + -webkit-backdrop-filter into the prefixed one only,
+              which Chromium ignores for SVG url() filters — the lens then shows no zoom. */}
+          <div className="lens-glass" style={LENS_FILTER} />
           <div className="lens-shine" />
           <div className="lens-rim" />
           <span className="lens-handle" />
